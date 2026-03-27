@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Pratiksha ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1d2b64, #f8cdda);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Card */
+.card {
+    width: 90%;
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* Buttons */
+button {
+    margin: 10px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4b5c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff1e3c;
+}
+
+/* Steps */
+.step { display:none; }
+.active { display:block; }
+
+/* Progress bar */
+#progress {
+    width: 0%;
+    height: 5px;
+    background: #ff4b5c;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transition: 0.5s;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+
+/* Typing */
+#text div {
+    margin: 10px 0;
+    font-size: 20px;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- STEP 1 -->
+<div id="step1" class="card step active">
+    <h2>Pratiksha, ek minute deshil ka… 🥺💖</h2>
+    <p>Mala ek chhoti goshta sangaychi ahe...</p>
+    <button onclick="verify('yes')">Yes ❤️</button>
+    <button onclick="verify('no')">No 😔</button>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="card step">
+    <h2>Ek last chance 💔</h2>
+    <p>Ekda bagh na please...</p>
+    <button onclick="verify('yes')">Okay ❤️</button>
+    <button onclick="lockPage()">Still No 😢</button>
+</div>
+
+<!-- LOCK -->
+<div id="stepLock" class="card step">
+    <h2>It's okay 😔</h2>
+    <p>Mi wait karen tu ready ho paryant...</p>
+</div>
+
+<!-- QUESTIONS -->
+<div id="step3" class="card step">
+    <h3>Tu ajun care kartes ka? 🥺</h3>
+    <button onclick="saveAns('care_yes')">Yes ❤️</button>
+    <button onclick="saveAns('care_maybe')">Maybe 😔</button>
+</div>
+
+<div id="step4" class="card step">
+    <h3>Tu majhyavar ragavli ahe ka? 😔</h3>
+    <button onclick="saveAns('angry_yes')">Ho 😡</button>
+    <button onclick="saveAns('angry_no')">Nahi 🙂</button>
+</div>
+
+<div id="step5" class="card step">
+    <h3>Mala ek chance deshil ka? 💔</h3>
+    <button onclick="saveAns('chance_yes')">Yes 💖</button>
+    <button onclick="saveAns('chance_no')">Nahi 😢</button>
+</div>
+
+<!-- FINAL -->
+<div id="step6" class="card step">
+    <h2>For You 💌</h2>
+    <div id="text"></div>
+</div>
+
+<script>
+
+let answers = [];
+let progress = 0;
+
+// Progress update
+function updateProgress(){
+    progress += 20;
+    document.getElementById("progress").style.width = progress + "%";
+}
+
+// Verification
+function verify(ans){
+    updateProgress();
+    if(ans === 'yes'){
+        nextStep(3);
+    } else {
+        nextStep(2);
+    }
+}
+
+// Lock
+function lockPage(){
+    updateProgress();
+    nextStep('Lock');
+}
+
+// Save answers
+function saveAns(ans){
+    answers.push(ans);
+    updateProgress();
+    nextStep(answers.length + 3);
+}
+
+// Step change
+function nextStep(step){
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+
+    if(step === 'Lock'){
+        document.getElementById('stepLock').classList.add('active');
+        return;
+    }
+
+    document.getElementById('step' + step).classList.add('active');
+
+    if(step === 6){
+        startHearts();
+        generateMessage();
+    }
+}
+
+// Hearts
+function startHearts(){
+    setInterval(()=>{
+        let h = document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(Math.random()*20+10)+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },300);
+}
+
+// Generate message
+function generateMessage(){
+
+    let msg = [];
+
+    msg.push("Pratiksha... ek goshta sangto ❤️");
+
+    if(answers.includes('care_yes')){
+        msg.push("Mala kalat ahe tu ajun care kartes 💖");
+    } else {
+        msg.push("Maybe ahes... pan mi wait karen 💔");
+    }
+
+    if(answers.includes('angry_yes')){
+        msg.push("Tu ragavli ahe... ani mi kharach sorry ahe 😔");
+    } else {
+        msg.push("Thanks ki tu ajun calm ahes 🙂");
+    }
+
+    if(answers.includes('chance_yes')){
+        msg.push("Thank you for ek chance 💖");
+    } else {
+        msg.push("Mi tuza decision respect karto... pan hope sodnar nahi 💔");
+    }
+
+    msg.push("Mi tula hurt karaycha navta...");
+    msg.push("Tu majhya life madhe khup important ahes ❤️");
+    msg.push("Please forgive me Pratiksha 🙏💖");
+
+    typeLine(msg);
+}
+
+let i = 0;
+
+function typeLine(arr){
+    if(i < arr.length){
+        let line = document.createElement("div");
+        line.innerHTML = arr[i];
+        document.getElementById("text").appendChild(line);
+        i++;
+        setTimeout(()=>typeLine(arr),1200);
+    }
+}
+
+</script>
+
+</body>
+</html>
